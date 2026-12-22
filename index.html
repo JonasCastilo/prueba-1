@@ -601,5 +601,160 @@ Sabes estuve haciendo el Código mientras estábamos en llamadita porque ahí me
             confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#ff4d6d', '#ffd60a'] });
         }
     </script>
+    <!-- ===== MENÚ ===== -->
+<nav id="menu">
+  <button class="activo" data-vista="cumple">🎂 Cumple</button>
+  <button data-vista="navidad">🎄 Navidad</button>
+  <button data-vista="anio">🎆 Año Nuevo</button>
+</nav>
+
+<!-- ===== NAVIDAD ===== -->
+<section id="view-navidad" class="vista">
+  <div id="nieve"></div>
+  <h2 class="titulo-nav">¡Feliz Navidad, Keri!</h2>
+  <button id="nav-musica" class="boton-nav">⏸ Pausar música</button>
+
+  <svg id="arbol" viewBox="0 0 300 330" role="img" aria-label="Arbolito de Navidad con luces">
+    <rect x="132" y="275" width="36" height="45" rx="4" fill="#7a4a2b"/>
+    <polygon points="150,130 275,285 25,285" fill="#14603a"/>
+    <polygon points="150,85 250,220 50,220" fill="#1b7a48"/>
+    <polygon points="150,35 222,150 78,150" fill="#229157"/>
+    <g fill="none" stroke="#ffd60a" stroke-width="4" stroke-linecap="round">
+      <path d="M102 122 Q150 150 195 115"/>
+      <path d="M78 190 Q150 225 222 180"/>
+      <path d="M52 258 Q150 300 250 248"/>
+    </g>
+    <g id="luces"></g>
+    <polygon points="150,8 158,28 180,30 163,44 169,66 150,53 131,66 137,44 120,30 142,28" fill="#ffd60a" class="estrella"/>
+  </svg>
+
+  <p id="pista">Toca cada regalo</p>
+  <div id="regalos"></div>
+  <p id="mensaje" aria-live="polite"></p>
+  <button id="btn-carta" class="boton-nav">💌 Abrir tu carta navideña</button>
+
+  <div id="carta-nav">
+    <div class="papel">
+      <h2>Feliz Navidad</h2>
+      <p>Aquí va tu carta navideña... (pendiente)</p>
+      <button id="cerrar-carta" class="boton-nav">Cerrar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AÑO NUEVO ===== -->
+<section id="view-anio" class="vista">
+  <h2 class="titulo-nav">Año Nuevo 2027</h2>
+  <p class="proceso">En proceso...</p>
+  <div class="barra"><span></span></div>
+</section>
+
+<script>
+// Junta todo lo del cumpleaños en una sola vista
+const vistaCumple = document.createElement('div');
+['hearts-container','music-btn','phase-0','phase-1','phase-2']
+  .forEach(id => vistaCumple.appendChild(document.getElementById(id)));
+document.body.prepend(vistaCumple);
+
+// Canción: Jingle Bells
+const F = { C:261.63, D:293.66, E:329.63, F:349.23, G:392.00 };
+let tiempo = 0;
+const notasNav = ('E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 ' +
+  'F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2').split(' ').map(n => {
+    const dur = parseFloat(n.slice(1));
+    const nota = { t: tiempo * 0.3, dur: dur * 0.42, f: [F[n[0]] * 2], g: 0.3 };
+    tiempo += dur;
+    return nota;
+});
+const cancionNav = createSynth(notasNav, (tiempo + 2) * 0.3, 'triangle', 0.5);
+
+const btnMusica = document.getElementById('nav-musica');
+let navSonando = false;
+function musicaNav(encender) {
+  encender ? cancionNav.play() : cancionNav.pause();
+  navSonando = encender;
+  btnMusica.textContent = encender ? '⏸ Pausar música' : '▶ Poner música';
+}
+btnMusica.onclick = () => musicaNav(!navSonando);
+
+// Cambio de pestañas
+let vistaActual = 'cumple', fuegos = null;
+document.querySelectorAll('#menu button').forEach(boton => {
+  boton.onclick = () => {
+    const nueva = boton.dataset.vista;
+    if (nueva === vistaActual) return;
+
+    if (vistaActual === 'cumple' && isMusicPlaying) currentAudio.pause();
+    if (vistaActual === 'navidad') musicaNav(false);
+    clearInterval(fuegos);
+
+    vistaCumple.style.display = nueva === 'cumple' ? '' : 'none';
+    document.getElementById('view-navidad').style.display = nueva === 'navidad' ? 'flex' : 'none';
+    document.getElementById('view-anio').style.display = nueva === 'anio' ? 'flex' : 'none';
+
+    if (nueva === 'cumple' && isMusicPlaying) currentAudio.play();
+    if (nueva === 'navidad') musicaNav(true);
+    if (nueva === 'anio') {
+      fuegos = setInterval(() => confetti({
+        particleCount: 60, spread: 360, startVelocity: 25, ticks: 70,
+        origin: { x: Math.random(), y: Math.random() * 0.5 }
+      }), 700);
+    }
+
+    document.querySelector('#menu .activo').classList.remove('activo');
+    boton.classList.add('activo');
+    vistaActual = nueva;
+  };
+});
+
+// Luces y esferas del arbolito
+const colores = ['#ff4d6d','#ffd60a','#4cc9f0','#ffffff','#ff9f1c'];
+const puntos = [[150,70],[128,105],[173,100],[110,140],[150,132],[188,138],[122,172],[174,170],
+  [90,207],[137,208],[190,202],[222,212],[70,255],[112,250],[160,262],[205,250],[245,270],[45,275]];
+document.getElementById('luces').innerHTML = puntos.map(([x,y], i) =>
+  `<circle class="luz" cx="${x}" cy="${y}" r="${i % 3 ? 5 : 9}" fill="${colores[i % 5]}" style="animation-delay:${(i % 4) * 0.3}s"/>`
+).join('');
+
+// Regalos con mensajes
+const mensajes = ['Feliz Navidad, Keri', 'Te quiero mucho', 'Eres muy linda',
+  'Eres muy especial', 'Me alegra mucho tenerte'];
+const btnCarta = document.getElementById('btn-carta');
+let abiertos = 0;
+mensajes.forEach((texto, i) => {
+  const regalo = document.createElement('button');
+  regalo.className = 'regalo';
+  regalo.style.setProperty('--color', ['#d62839','#3a86ff','#8338ec','#ff7b00','#e0457b'][i]);
+  regalo.setAttribute('aria-label', 'Abrir regalo ' + (i + 1));
+  regalo.innerHTML = '<span class="tapa"></span><span class="caja"></span>';
+  regalo.onclick = () => {
+    const msj = document.getElementById('mensaje');
+    msj.textContent = texto + ' 💖';
+    msj.classList.remove('aparece');
+    void msj.offsetWidth;
+    msj.classList.add('aparece');
+    const r = regalo.getBoundingClientRect();
+    confetti({ particleCount: 40, spread: 60, origin: {
+      x: (r.left + r.width / 2) / innerWidth, y: r.top / innerHeight } });
+    if (!regalo.classList.contains('abierto')) {
+      regalo.classList.add('abierto');
+      if (++abiertos === mensajes.length) btnCarta.style.display = 'block';
+    }
+  };
+  document.getElementById('regalos').appendChild(regalo);
+});
+
+const cartaNav = document.getElementById('carta-nav');
+btnCarta.onclick = () => cartaNav.style.display = 'flex';
+document.getElementById('cerrar-carta').onclick = () => cartaNav.style.display = 'none';
+
+// Nieve
+for (let i = 0; i < 40; i++) {
+  const copo = document.createElement('span');
+  copo.textContent = '❄';
+  copo.style.cssText = `left:${Math.random()*100}%; font-size:${8+Math.random()*14}px;
+    animation-duration:${6+Math.random()*8}s; animation-delay:-${Math.random()*10}s`;
+  document.getElementById('nieve').appendChild(copo);
+}
+</script>
 </body>
 </html>

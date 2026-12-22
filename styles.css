@@ -438,3 +438,73 @@ h1, h2, .cursive-font {
 .number-candle .flame {
     top: -14px;
 }
+/* ===== MENÚ ===== */
+#menu {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 80; display: flex; gap: 4px; padding: 6px; white-space: nowrap;
+  background: rgba(255,255,255,.9); border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2);
+}
+#menu button { padding: 8px 14px; border-radius: 999px; color: #c9184a; font-weight: 600; font-size: 14px; }
+#menu button.activo { background: #ff4d6d; color: #fff; }
+
+/* ===== VISTAS NUEVAS ===== */
+.vista {
+  display: none; position: fixed; inset: 0; z-index: 60; overflow-y: auto;
+  flex-direction: column; align-items: center; padding: 20px 16px 90px;
+  background: linear-gradient(#0b1d3a, #1d3f6e); color: #fff; text-align: center;
+}
+.titulo-nav { font-size: clamp(36px, 8vw, 60px); text-shadow: 0 0 18px #ffd60a; }
+.boton-nav {
+  background: #d62839; color: #fff; font-weight: 600;
+  padding: 8px 20px; border-radius: 999px; margin: 8px; flex-shrink: 0;
+}
+
+/* Árbol */
+#arbol { width: min(300px, 75vw); flex-shrink: 0; }
+.luz { animation: parpadeo 1.2s ease-in-out infinite alternate; }
+.estrella { filter: drop-shadow(0 0 8px #ffd60a); }
+@keyframes parpadeo {
+  from { opacity: .35; }
+  to { opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+}
+
+/* Regalos */
+#regalos { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.regalo { position: relative; width: 54px; height: 60px; transition: transform .2s; }
+.regalo:hover { transform: translateY(-4px); }
+.regalo .caja, .regalo .tapa {
+  position: absolute; left: 0;
+  background: linear-gradient(90deg, var(--color) 40%, #ffd60a 40% 60%, var(--color) 60%);
+  border-radius: 4px;
+}
+.regalo .caja { bottom: 0; width: 100%; height: 42px; }
+.regalo .tapa { left: -4px; top: 4px; width: 62px; height: 15px; z-index: 1; transition: transform .5s; box-shadow: 0 3px 4px rgba(0,0,0,.3); }
+.regalo.abierto .tapa { transform: translateY(-20px) rotate(-18deg); }
+#mensaje { min-height: 48px; margin-top: 12px; font: 700 30px 'Dancing Script', cursive; }
+.aparece { animation: aparecer .6s ease; }
+@keyframes aparecer { from { opacity: 0; transform: scale(.5); } }
+#btn-carta { display: none; }
+
+/* Carta */
+#carta-nav {
+  display: none; position: fixed; inset: 0; z-index: 85; padding: 16px;
+  align-items: center; justify-content: center; background: rgba(0,0,0,.6);
+}
+.papel {
+  background: #fff8f0; color: #3d2b1f; border: 6px double #d62839; border-radius: 16px;
+  padding: 28px; max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto;
+}
+.papel h2 { font-size: 40px; color: #d62839; margin-bottom: 12px; }
+
+/* Nieve */
+#nieve { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#nieve span { position: absolute; top: -20px; opacity: .7; animation: caer linear infinite; }
+@keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* Año Nuevo */
+#view-anio { justify-content: center; }
+.proceso { font-size: 22px; margin: 16px; }
+.barra { width: min(260px, 70vw); height: 12px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.2); }
+.barra span { display: block; width: 40%; height: 100%; background: #ffd60a; animation: cargando 1.6s ease-in-out infinite; }
+@keyframes cargando { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
