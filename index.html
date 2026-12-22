@@ -756,5 +756,106 @@ for (let i = 0; i < 40; i++) {
   document.getElementById('nieve').appendChild(copo);
 }
 </script>
+<script>
+const navidad = document.getElementById('view-navidad');
+const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+
+// Elemento animado que se borra solo
+function efecto(clase, texto, estilos, ms) {
+  const el = document.createElement('span');
+  el.className = clase;
+  el.textContent = texto;
+  Object.assign(el.style, estilos);
+  navidad.appendChild(el);
+  setTimeout(() => el.remove(), ms);
+}
+
+// Cuenta regresivas
+function cuenta(fecha, final) {
+  const s = Math.floor((fecha - new Date()) / 1000);
+  if (s <= 0) return final;
+  return `${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`;
+}
+const relojNav = document.createElement('p');
+relojNav.className = 'reloj';
+navidad.querySelector('.titulo-nav').after(relojNav);
+const relojAnio = document.createElement('p');
+relojAnio.className = 'reloj';
+document.querySelector('#view-anio .barra').after(relojAnio);
+function actualizarRelojes() {
+  relojNav.textContent = '🎅 ' + cuenta(new Date(2026, 11, 25), '¡Ya es Navidad!');
+  relojAnio.textContent = '🥂 ' + cuenta(new Date(2027, 0, 1), '¡Feliz 2027!');
+}
+actualizarRelojes();
+setInterval(actualizarRelojes, 1000);
+
+// Cada esfera del árbol esconde un mensaje
+const secretos = [
+  'Tienes una sonrisa muy bonita', 'Vas a ser una gran doctorsita', 'Gracias por existir',
+  'Contigo las llamadas se pasan volando', 'Mereces todo lo bonito', 'Eres muy prosita',
+  'Me pierdo en tus ojitos', 'Aquí estoy para ti', 'Eres más fuerte de lo que crees',
+  'Tu esfuerzo sí se nota', 'Ojalá tus sueños se cumplan', 'Me haces reír mucho',
+  'Que descanses estas vacaciones', 'Eres una personita increíble', 'Te aprecio un montón',
+  'Que nadie te apague el brillo', 'Qué suerte conocerte', 'Te mando un abrazote'
+];
+document.getElementById('pista').textContent = 'Toca los regalos, las esferas y la estrella';
+document.querySelectorAll('.luz').forEach((luz, i) => {
+  luz.onclick = e => {
+    efecto('globito', secretos[i], {
+      left: Math.min(Math.max(e.clientX, 110), innerWidth - 110) + 'px',
+      top: e.clientY + 'px'
+    }, 2600);
+  };
+});
+
+// La estrella enciende el modo arcoíris
+document.querySelector('.estrella').onclick = () => {
+  document.getElementById('arbol').classList.toggle('fiesta');
+  confetti({ particleCount: 120, spread: 360, shapes: ['star'],
+    colors: ['#ffd60a', '#ffffff'], origin: { y: 0.3 } });
+};
+
+// Al abrir un regalo salen cositas y el mensaje se escribe solo
+let escribiendo;
+document.querySelectorAll('.regalo').forEach(regalo => {
+  regalo.addEventListener('click', () => {
+    const msj = document.getElementById('mensaje');
+    const letras = Array.from(msj.textContent);
+    let n = 0;
+    clearInterval(escribiendo);
+    msj.textContent = '';
+    escribiendo = setInterval(() => {
+      msj.textContent += letras[n++] || '';
+      if (n >= letras.length) clearInterval(escribiendo);
+    }, 55);
+
+    const r = regalo.getBoundingClientRect();
+    for (let i = 0; i < 10; i++) {
+      efecto('chispa', azar(['💖','✨','⭐','🍬','❄️','🎀']), {
+        left: r.left + 15 + 'px', top: r.top + 'px',
+        translate: `${Math.random()*30 - 15}px 0`,
+        animationDelay: i * 0.07 + 's'
+      }, 2200);
+    }
+  });
+});
+
+// Santa volando y estrellas fugaces
+function santa() {
+  if (vistaActual === 'navidad') efecto('santa', '🦌🦌🦌🛷🎅', {}, 9000);
+}
+setInterval(santa, 12000);
+document.querySelector('#menu [data-vista="navidad"]')
+  .addEventListener('click', () => setTimeout(santa, 800));
+setInterval(() => {
+  if (vistaActual === 'navidad')
+    efecto('fugaz', '', { left: Math.random()*70 + '%', top: Math.random()*30 + '%' }, 1200);
+}, 3000);
+
+// Monito de nieve y bastón junto al árbol
+['⛄', '🍭'].forEach((emoji, i) =>
+  document.getElementById('regalos')[i ? 'append' : 'prepend'](
+    Object.assign(document.createElement('span'), { className: 'adorno', textContent: emoji })));
+</script>
 </body>
 </html>
