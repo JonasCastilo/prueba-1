@@ -508,6 +508,7 @@ h1, h2, .cursive-font {
 .barra { width: min(260px, 70vw); height: 12px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.2); }
 .barra span { display: block; width: 40%; height: 100%; background: #ffd60a; animation: cargando 1.6s ease-in-out infinite; }
 @keyframes cargando { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
 /* ===== DETALLES EXTRA ===== */
 .reloj { font-weight: 600; background: rgba(255,255,255,.12); padding: 4px 16px; border-radius: 99px; margin: 6px; }
 #arbol { overflow: visible; animation: mecer 5s ease-in-out infinite; transform-origin: bottom; }
