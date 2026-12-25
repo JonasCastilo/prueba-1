@@ -857,5 +857,43 @@ setInterval(() => {
   document.getElementById('regalos')[i ? 'append' : 'prepend'](
     Object.assign(document.createElement('span'), { className: 'adorno', textContent: emoji })));
 </script>
+<script>
+// ===== CARTA DE NAVIDAD =====
+document.body.appendChild(cartaNav);
+cartaNav.querySelector('.papel').innerHTML = `
+  <h2>Feliz Navidad</h2>
+  <div class="texto-carta">
+    <p>Holiis, esperemos que esta vez sí lo leas en Navidad y no dos meses después jajajajjaja, pero si no, pues ni modo, parece que mis links no son de confianza. Te deseo una muy feliz Navidad, keri, que la pases increíble con tu familia y ¡aguas! porque te pedí de regalo a Santa jsjjsjsjs</p>
+    <p>¿Sabías que es la segunda vez que coincidimos en Navidad? Y a casi cinco años de habernos conocido, la verdad me habría encantado compartir más de esas navidades pasadas contigo; no se pudo por distintos motivos pero hubiera sido lindo, si pudiera viajar en el tiempo yo cambiaría eso.</p>
+    <p>Sé que ya lo sabes, pero nunca está de más recordártelo: eres una niña sumamente especial para mí, y no dudo que también para cualquiera que te conozca. Siempre esforzándote por superarte, que es lo que más admiro de ti.</p>
+    <p>La otra vez me comentaste que no te agradaba que te idealizaran, pero opino que incluso tus imperfecciones te hacen perfecta y ya jsjsjsjsj. Te mando un fuerte abrazo a la distancia y te agradezco por permitirme conocerte y por ser simplemente tú.</p>
+  </div>
+  <a class="boton-nav" href="Feliz_Navidad.pdf" download="Feliz_Navidad.pdf">⬇ Descargar carta</a>
+  <button id="cerrar-carta" class="boton-nav">Cerrar</button>`;
+document.getElementById('cerrar-carta').onclick = () => cartaNav.style.display = 'none';
+
+// ===== NAVIDAD COMO PRIMERA VISTA =====
+vistaCumple.style.display = 'none';
+navidad.style.display = 'flex';
+vistaActual = 'navidad';
+document.querySelector('#menu .activo').classList.remove('activo');
+const pestanaNav = document.querySelector('#menu [data-vista="navidad"]');
+pestanaNav.classList.add('activo');
+document.getElementById('menu').prepend(pestanaNav);
+musicaNav(false);
+
+// Portada: el navegador solo permite música después de un toque
+const portada = document.createElement('div');
+portada.id = 'portada';
+portada.innerHTML = `<h2>Tengo una sorpresa navideña para ti...</h2>
+  <p>Súbele al volumen 🔊</p>
+  <button class="boton-nav">🎁 Abrir sorpresa</button>`;
+document.body.appendChild(portada);
+portada.querySelector('button').onclick = () => {
+  portada.remove();
+  musicaNav(true);
+  santa();
+};
+</script>
 </body>
 </html>
